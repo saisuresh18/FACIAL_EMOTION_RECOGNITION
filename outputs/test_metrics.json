@@ -1,0 +1,13 @@
+{
+  "test_loss": 1.1374956369400024,
+  "test_accuracy": 0.6437726616859436,
+  "class_names": [
+    "angry",
+    "disgust",
+    "fear",
+    "happy",
+    "neutral",
+    "sad",
+    "surprise"
+  ]
+}

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Facial Expression Recognition</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">Face<span>Sense</span></a>
+    <!--<span class="status"><i></i> Deep Learning Project</span>-->
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <!--<p class="eyebrow">AI · COMPUTER VISION · CNN</p>-->
+      <h1>Facial Expression<br><span>Recognition</span></h1>
+      <p class="intro">Analyze a visible facial expression.</p>
+      {% if not model_ready %}
+      <div class="notice">Model not trained yet. Follow the README to download FER-2013 and run <code>python train_model.py</code>.</div>
+      {% endif %}
+    </section>
+
+    <section class="workspace">
+      <div class="panel">
+        <div class="tabs">
+          <button class="tab active" data-tab="upload">Upload image</button>
+          <button class="tab" data-tab="camera">Live camera</button>
+        </div>
+
+        <div id="uploadPane" class="pane">
+          <label class="dropzone" for="imageInput">
+            <span class="upload-icon">＋</span>
+            <strong>Choose a facial image</strong>
+            <small>JPG, PNG or WEBP · up to 8 MB</small>
+            <input id="imageInput" type="file" accept="image/png,image/jpeg,image/webp">
+          </label>
+          <img id="preview" class="preview hidden" alt="Selected image preview">
+          <button id="analyzeBtn" class="primary" disabled>Analyze expression</button>
+        </div>
+
+        <div id="cameraPane" class="pane hidden">
+          <div class="camera-wrap">
+            <video id="video" autoplay playsinline muted></video>
+            <div class="camera-placeholder" id="cameraPlaceholder">Camera preview will appear here</div>
+          </div>
+          <div class="button-row">
+            <button id="startCamera" class="primary">Start camera</button>
+            <button id="stopCamera" class="secondary" disabled>Stop</button>
+          </div>
+          <p class="hint">Camera frames are sent to your local Flask server for prediction. They are not saved.</p>
+        </div>
+      </div>
+
+      <div class="panel result-panel">
+        <p class="eyebrow">PREDICTION RESULT</p>
+        <div id="emptyState" class="empty">
+          <div class="face-symbol">◉</div>
+          <strong>Your result will appear here</strong>
+          <p>Upload an image or start the camera.</p>
+        </div>
+        <div id="result" class="hidden">
+          <p class="result-label">Predicted expression</p>
+          <h2 id="emotionName">—</h2>
+          <div class="confidence-line"><span>Confidence score</span><strong id="confidence">0%</strong></div>
+          <div class="meter"><div id="confidenceBar"></div></div>
+          <h3>Class probabilities</h3>
+          <div id="scores" class="scores"></div>
+        </div>
+        <p id="message" class="message" role="status"></p>
+      </div>
+    </section>
+
+    <p class="disclaimer">Research and educational demonstration only. A model prediction is not proof of a person's actual emotional state.</p>
+  </main>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
