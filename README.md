@@ -82,6 +82,8 @@ After successful training:
 ```bash
 python app.py
 ```
+website link  (https://pos-produced-boats-grill.trycloudflare.com)
+
 Open the local address shown in the terminal (normally http://127.0.0.1:5000).
 
 Forwarded address (https://65wtj5jg-5000.inc1.devtunnels.ms/).
