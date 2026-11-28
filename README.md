@@ -82,11 +82,9 @@ After successful training:
 ```bash
 python app.py
 ```
-website link  (https://pos-produced-boats-grill.trycloudflare.com)
+website link ( https://facial-emotion-recognition-dhzc-ss-ae47.vercel.app/ )
 
 Open the local address shown in the terminal (normally http://127.0.0.1:5000).
-
-Forwarded address (https://65wtj5jg-5000.inc1.devtunnels.ms/).
 
 Allow camera access in your browser for live mode. The webcam feed is processed locally by the Flask app; frames are not saved by this project.
 
